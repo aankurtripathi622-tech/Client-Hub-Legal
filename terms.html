@@ -60,6 +60,8 @@ footer a{color:var(--faint)}
 <footer><div class="in"><span>Client Hub for Jira</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:at170396@gmail.com">at170396@gmail.com</a></div></footer>
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll('.toc a'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-function on(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
-window.addEventListener('scroll',on,{passive:true});on();})();
+function on(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=links.length-1;set(cur)}
+function set(cur){links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+var lock=0;links.forEach(function(a,i){a.addEventListener('click',function(){set(i);lock=Date.now()})});
+window.addEventListener('scroll',function(){if(Date.now()-lock>800)on()},{passive:true});on();})();
 </script></body></html>
